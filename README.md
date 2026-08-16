@@ -69,10 +69,13 @@ This module is a coupling-cut of TerryLingers'
 - **`ModeChanged` passes an `int`, not the `InputMode` enum**, because
   Godot signals cannot carry a C# enum value directly. Cast back with
   `(InputMode)newMode` on the receiving end.
-- **`Pop()` on an empty stack is guarded.** It logs `GD.PushError` and
-  returns rather than throwing or underflowing — verified against the
-  source, which documents this as deliberate: exceptions during Godot's
-  signal/teardown pump are worse than a logged, silent no-op. `CurrentMode`
+- **`Pop()` on an empty stack is guarded.** It logs at **warning** level
+  through this module's own `Log` shim and returns, rather than throwing or
+  underflowing — verified against the source, which documents this as
+  deliberate: exceptions during Godot's signal/teardown pump are worse than a
+  logged, silent no-op. Warning rather than error is deliberate too: overlays
+  pop during `_ExitTree`, so an extra `Pop()` is a tolerated event, and a host
+  with error-log monitoring should not see a hard ERROR for it. `CurrentMode`
   falls back to `InputMode.Visible` when the stack is empty.
 - **`RegisterOverlay()` / `UnregisterOverlay()` maintain a private
   overlay-pair counter** compared against stack depth by a
