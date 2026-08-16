@@ -72,17 +72,19 @@ public partial class InputModeManager : Node
     }
 
     /// <summary>
-    /// Pop the top of the stack. Popping an empty stack logs
-    /// <c>GD.PushError</c> but does NOT throw — a module whose cleanup path
-    /// can throw during teardown (overlays pop during <c>_ExitTree</c>) is
-    /// dangerous. After a no-op Pop, <see cref="CurrentMode"/> remains
-    /// <see cref="InputMode.Visible"/> via the empty-stack fallback.
+    /// Pop the top of the stack. Popping an empty stack logs a warning via
+    /// <see cref="Log.Warning"/> but does NOT throw — a module whose cleanup
+    /// path can throw during teardown (overlays pop during <c>_ExitTree</c>)
+    /// is dangerous, and this case is itself tolerated/expected there, so it
+    /// is logged at Warning rather than Error. After a no-op Pop,
+    /// <see cref="CurrentMode"/> remains <see cref="InputMode.Visible"/> via
+    /// the empty-stack fallback.
     /// </summary>
     public void Pop()
     {
         if (_stack.Count == 0)
         {
-            GD.PushError("InputModeManager.Pop: stack already empty (unmatched Pop — check overlay lifecycle)");
+            Log.Warning(ModuleName, "Pop: stack already empty (unmatched Pop — check overlay lifecycle)");
             return;
         }
         _stack.RemoveAt(_stack.Count - 1);
@@ -138,8 +140,8 @@ public partial class InputModeManager : Node
     {
         if (_stack.Count < _overlayCount + 1)
         {
-            GD.PushWarning(
-                $"InputModeManager: stack/overlay drift detected (depth={_stack.Count}, overlays={_overlayCount}). " +
+            Log.Warning(ModuleName,
+                $"stack/overlay drift detected (depth={_stack.Count}, overlays={_overlayCount}). " +
                 "Verify every Push pairs with a Pop and every RegisterOverlay pairs with an UnregisterOverlay.");
         }
     }
