@@ -20,6 +20,7 @@ namespace CursorKit;
 /// </summary>
 public partial class InputModeManager : Node
 {
+    private static bool _liveMarkerPrinted;
     public static InputModeManager Instance { get; private set; } = null!;
 
     /// <summary>
@@ -47,6 +48,11 @@ public partial class InputModeManager : Node
 
     public override void _Ready()
     {
+        if (!_liveMarkerPrinted)
+        {
+            _liveMarkerPrinted = true;
+            GD.Print("[CursorKit] live");
+        }
         Instance = this;
         Log.Info(ModuleName, "initializing");
         // Boot push: the scene comes up with the cursor Visible.
