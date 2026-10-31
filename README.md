@@ -27,19 +27,23 @@ Register the autoload in `project.godot`:
 InputModeManager="*res://addons/CursorKit/InputModeManager.cs"
 ```
 
-Then use it:
+Then use it. To capture the mouse for a player or camera, push `InputMode.Captured` while it is active and pop it when it leaves. Never assign `Input.MouseMode` yourself.
 
 ```csharp
+using Godot;
 using CursorKit;
 
-public override void _Ready()
+public partial class Player : CharacterBody3D
 {
-    InputModeManager.Instance.Push(InputMode.Captured);   // autoload prints "[CursorKit] live"
-}
+    public override void _Ready()
+    {
+        InputModeManager.Instance.Push(InputMode.Captured);   // autoload prints "[CursorKit] live"
+    }
 
-public override void _ExitTree()
-{
-    InputModeManager.Instance.Pop();
+    public override void _ExitTree()
+    {
+        InputModeManager.Instance.Pop();
+    }
 }
 ```
 

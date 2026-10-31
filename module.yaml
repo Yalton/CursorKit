@@ -12,7 +12,7 @@ entry:
   - "InputModeManager.Instance"
   - "InputModeManager.Push"
   - "InputModeManager.Pop"
-liveness: "prints [CursorKit] live at startup"
+liveness: "[CursorKit] live"
 docs: README.md
 example: README.md#wiring
 test: "godot --headless --path ../CursorKit.demo -- --smoke"
