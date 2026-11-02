@@ -5,7 +5,7 @@ summary: "Push/pop stack that owns the mouse cursor mode so overlapping UI layer
 replaces:
   - "a stack of mouse-mode owners for menus and overlays"
   - "setting Input.MouseMode directly from several scripts"
-install: "git submodule add -b stitchability git@repo.billbert.co:yalt/CursorKit.git addons/CursorKit"
+install: "git submodule add git@repo.billbert.co:artifactory/CursorKit.git addons/CursorKit"
 setup:
   - "project.godot [autoload]: InputModeManager=\"*res://addons/CursorKit/InputModeManager.cs\""
 entry:

@@ -15,7 +15,7 @@ Dependency-free — only `using Godot` / `System`.
 ## Install
 
 ```bash
-git submodule add -b stitchability git@repo.billbert.co:yalt/CursorKit.git addons/CursorKit
+git submodule add git@repo.billbert.co:artifactory/CursorKit.git addons/CursorKit
 ```
 
 ## Wiring
